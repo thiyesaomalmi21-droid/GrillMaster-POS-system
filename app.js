@@ -8,7 +8,6 @@ function appearthepopup(name, price) {
   selectedBurger = name;
   basePrice = Number(price);
 
-  // Uncheck any previously checked add-ons
   dialog.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
     cb.checked = false;
   });
@@ -36,8 +35,41 @@ function addBurgerToCart() {
   };
 
   cart.push(item);
-  console.log("Added item:", item);
-  console.log("Cart:", cart);
-
+  openCart();
   dialog.close();
-}  
+}
+
+function openCart() {
+  const cartContainer = document.getElementById("cart");
+  if (!cartContainer) return;
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = `<p class="text-muted mb-0">Your cart is empty.</p>`;
+    return;
+  }
+
+  let cardsHTML = `<div class="d-flex flex-wrap gap-3">`;
+  let grandTotal = 0;
+
+  for (const item of cart) {
+    grandTotal += item.finalPrice;
+    const addonText = item.addons.length > 0 ? item.addons.join(", ") : "None";
+
+    cardsHTML += `
+      <div class="card" style="width: 18rem;">
+        <div class="card-body">
+          <h5 class="card-title">${item.name}</h5>
+          <p class="mb-1">Base Price: <strong>Rs ${item.basePrice}/-</strong></p>
+          <p class="mb-1">Add-ons (${addonText}): <strong>+Rs ${item.addonsTotal}/-</strong></p>
+          <hr>
+          <p class="fw-bold mb-0">Item Total: Rs ${item.finalPrice}/-</p>
+        </div>
+      </div>
+    `;
+  }
+
+  cardsHTML += `</div>`;
+  cardsHTML += `<h4 class="mt-4">Grand Total: Rs ${grandTotal}/-</h4>`;
+
+  cartContainer.innerHTML = cardsHTML;
+}
