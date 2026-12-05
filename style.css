@@ -5,3 +5,22 @@ body {
       color: var(--text-main);
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 65%, #f7fbff 100%);
     }
+
+#carouselStackedIndicators {
+  max-width: 1500px;
+  margin: 0 auto 1.5rem auto;
+}
+
+#carouselStackedIndicators .carousel-item img {
+  height: 350px;       /* Ideal compact banner height for a POS screen */
+  width: 100%;
+  object-fit: cover;   /* Crops cleanly without squishing the image */
+  object-position: center;
+}
+
+
+@media (min-width: 992px) {
+  #carouselStackedIndicators .carousel-item img {
+    height: 320px;
+  }
+}

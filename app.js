@@ -73,3 +73,4 @@ function openCart() {
 
   cartContainer.innerHTML = cardsHTML;
 }
+
