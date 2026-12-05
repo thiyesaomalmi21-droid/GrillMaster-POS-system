@@ -29,7 +29,7 @@
             <a class="nav-link active" aria-current="page" href="#">Home</a>
             <a class="nav-link" href="#">Features</a>
             <a class="nav-link" href="#">Pricing</a>
-            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            <a class="nav-link " href="" >Cart</a>
           </div>
         </div>
       </dialog>
@@ -91,7 +91,8 @@
             <h5 class="mt-2 mb-0">Chicken Samurai Burger</h5>
             <p class="fw-bold mb-1">Rs 1650/-</p>
             <p class="card-text fg-2">Crispy seasoned chicken patty with fresh lettuce and mayo.</p>
-            <input type="button" value="add to cart" class="btn-solid theme-accent" onclick="appearthepopup('Chicken Samurai Burger',1650)">
+            <input type="button" value="add to cart" class="btn-solid theme-accent"
+              onclick="appearthepopup('Chicken Samurai Burger',1650)">
             <small class="fg-3">Last updated 3 mins ago</small>
           </div>
         </div>
@@ -101,7 +102,8 @@
             <h5 class="mt-2 mb-0">Cheesy King burger</h5>
             <p class="fw-bold mb-1">Rs 1680/-</p>
             <p class="card-text fg-2">Loaded melted cheese slices with fresh veggies and sauce.</p>
-            <input type="button" value="add to cart" class="btn-solid theme-accent" onclick="appearthepopup('Cheesy King burger',1680)">
+            <input type="button" value="add to cart" class="btn-solid theme-accent"
+              onclick="appearthepopup('Cheesy King burger',1680)">
 
             <small class="fg-3">Last updated 3 mins ago</small>
           </div>
@@ -114,15 +116,14 @@
   </div>
 
   <dialog id="addon-dialog">
-    <form method="dialog">
-      <h5>Burger Add-ons</h5>
-      <label><input type="checkbox" value="250"> Extra Cheese Slice(+Rs 250)</label><br><br>
-      <label><input type="checkbox" value="350"> Fries (+Rs 350)</label><br><br>
-      <label><input type="checkbox" value="145"> Fried Egg (+Rs 145)</label><br><br>
-      <label><input type="checkbox" value="345"> Extra pickels (+Rs 345)</label><br><br>
-      <button value="cancel">Cancel</button>
-      <button id="dialog-confirm" value="default">Add to Cart</button>
-    </form>
+    <h5>Burger Add-ons</h5>
+    <label><input type="checkbox" value="250" data-addon="Extra Cheese Slice"> Extra Cheese Slice (+Rs
+      250)</label><br><br>
+    <label><input type="checkbox" value="350" data-addon="Fries"> Fries (+Rs 350)</label><br><br>
+    <label><input type="checkbox" value="145" data-addon="Fried Egg"> Fried Egg (+Rs 145)</label><br><br>
+    <label><input type="checkbox" value="345" data-addon="Extra Pickles"> Extra Pickles (+Rs 345)</label><br><br>
+    <button type="button" onclick="closeDialog()">Cancel</button>
+    <button type="button" id="dialog-confirm" onclick="addBurgerToCart()">Add to Cart</button>
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
