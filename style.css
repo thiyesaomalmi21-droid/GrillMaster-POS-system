@@ -7,20 +7,25 @@ body {
     }
 
 #carouselStackedIndicators {
-  max-width: 1500px;
+  max-width: 100%;
   margin: 0 auto 1.5rem auto;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 #carouselStackedIndicators .carousel-item img {
-  height: 350px;       /* Ideal compact banner height for a POS screen */
+  height: auto;       
   width: 100%;
-  object-fit: cover;   /* Crops cleanly without squishing the image */
+  object-fit: cover; 
+  aspect-ratio: 16/9;
+  object-fit: contain;  
   object-position: center;
 }
 
 
 @media (min-width: 992px) {
   #carouselStackedIndicators .carousel-item img {
-    height: 320px;
+    height: 450px;
+    object-fit: cover;
   }
 }
