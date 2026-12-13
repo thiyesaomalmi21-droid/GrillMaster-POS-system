@@ -34,12 +34,22 @@ function addBurgerToCart() {
     finalPrice: finalPrice,
   };
 
+  
   cart.push(item);
+
+  localStorage.setItem("myOrder",JSON.stringify(cart))
+
+
   openCart();
   dialog.close();
 }
 
 function openCart() {
+
+  const obj=JSON.parse(localStorage.getItem("myOrder"))
+  console.log(obj);
+  
+
   const cartContainer = document.getElementById("cart");
   if (!cartContainer) return;
 
