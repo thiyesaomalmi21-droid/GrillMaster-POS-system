@@ -36,7 +36,8 @@ body {
   background: #d63031;
 }
 
-btn-solid{
-  background-color: #80050e;
+.active{
+  background-color: #f2daa2;
+  color: #890e0e;
 }
 
