@@ -84,5 +84,5 @@ function openCart() {
   cartContainer.innerHTML = cardsHTML;
 }
 
-let currentTotalBill = 0;
+
 

@@ -1,11 +1,12 @@
 const obj = JSON.parse(localStorage.getItem("myOrder"))
+let currentTotalBill = 0;
 
 document.addEventListener("DOMContentLoaded", () => {
     openCart();
 });
 
 function openCart() {
-    
+
     console.log(obj);
 
 
@@ -44,22 +45,22 @@ function openCart() {
 }
 
 function buildBillHTML() {
-  if (cart.length === 0) {
-    currentTotalBill = 0;
-    return `<p class="text-muted mb-0">No items in the cart to generate a bill.</p>`;
-  }
+    if (cart.length === 0) {
+        currentTotalBill = 0;
+        return `<p class="text-muted mb-0">No items in the cart to generate a bill.</p>`;
+    }
 
-  let rowsHTML = "";
-  let totalAmount = 0;
+    let rowsHTML = "";
+    let totalAmount = 0;
 
-  for (const item of obj) {
-    totalAmount += item.finalPrice;
-    const addonDetails =
-      item.addons.length > 0
-        ? `${item.addons.join(", ")} (+Rs ${item.addonsTotal}/-)`
-        : "No add-ons";
+    for (const item of obj) {
+        totalAmount += item.finalPrice;
+        const addonDetails =
+            item.addons.length > 0
+                ? `${item.addons.join(", ")} (+Rs ${item.addonsTotal}/-)`
+                : "No add-ons";
 
-    rowsHTML += `
+        rowsHTML += `
       <tr>
         <td>
           <strong>${item.name}</strong><br>
@@ -68,12 +69,12 @@ function buildBillHTML() {
         <td class="text-end align-middle"><strong>Rs ${item.finalPrice}/-</strong></td>
       </tr>
     `;
-  }
+    }
 
-  currentTotalBill = totalAmount;
-  const now = new Date().toLocaleString();
+    currentTotalBill = totalAmount;
+    const now = new Date().toLocaleString();
 
-  return `
+    return `
     <div class="text-center mb-3">
       <h4 class="mb-0">🍔 Grill & Go</h4>
       <small class="text-muted">GrillMaster POS Bill • ${now}</small>
@@ -100,40 +101,40 @@ function buildBillHTML() {
   `;
 }
 function generateBill() {
-  const billCard = document.getElementById("bill-card");
-  const billOutput = document.getElementById("bill-output");
+    const billCard = document.getElementById("bill-card");
+    const billOutput = document.getElementById("bill-output");
 
-  if (!billCard || !billOutput) {
-    console.error("Missing #bill-card or #bill-output in HTML");
-    return;
-  }
+    if (!billCard || !billOutput) {
+        console.error("Missing #bill-card or #bill-output in HTML");
+        return;
+    }
 
-  billOutput.innerHTML = buildBillHTML();
-  billCard.style.display = "block";
+    billOutput.innerHTML = buildBillHTML();
+    billCard.style.display = "block";
 }
 
 function payBill() {
-  const cashInput = document.getElementById("cash-paid");
-  const resultDiv = document.getElementById("payment-result");
-  const paidAmount = Number(cashInput.value);
+    const cashInput = document.getElementById("cash-paid");
+    const resultDiv = document.getElementById("payment-result");
+    const paidAmount = Number(cashInput.value);
 
-  if (!cashInput.value || paidAmount < 0) {
-    resultDiv.innerHTML = `<div class="alert alert-warning mb-0">Please enter a valid payment amount.</div>`;
-    return;
-  }
+    if (!cashInput.value || paidAmount < 0) {
+        resultDiv.innerHTML = `<div class="alert alert-warning mb-0">Please enter a valid payment amount.</div>`;
+        return;
+    }
 
-  if (paidAmount < currentTotalBill) {
-    const balanceDue = currentTotalBill - paidAmount;
-    resultDiv.innerHTML = `
+    if (paidAmount < currentTotalBill) {
+        const balanceDue = currentTotalBill - paidAmount;
+        resultDiv.innerHTML = `
       <div class="alert alert-danger mb-0">
         Insufficient amount! Remaining balance to pay: <strong>Rs ${balanceDue}/-</strong>
       </div>
     `;
-  } else {
-    const remainingChange = paidAmount - currentTotalBill;
-    resultDiv.innerHTML = `
+    } else {
+        const remainingChange = paidAmount - currentTotalBill;
+        resultDiv.innerHTML = `
       <div class="alert alert-success mb-0">
         Payment successful! Remaining balance (Change): <strong>Rs ${remainingChange}/-</strong>
       </div> `;
-  }
+    }
 }
