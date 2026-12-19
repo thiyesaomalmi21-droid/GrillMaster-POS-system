@@ -20,6 +20,7 @@ function closeDialog() {
 }
 
 function addBurgerToCart() {
+
   const checkedBoxes = [...dialog.querySelectorAll('input[type="checkbox"]:checked')];
 
   const addons = checkedBoxes.map((cb) => cb.dataset.addon);
@@ -39,8 +40,17 @@ function addBurgerToCart() {
 
   localStorage.setItem("myOrder",JSON.stringify(cart))
 
+  Swal.fire({
+  position: "top-end",
+  icon: "success",
+  title: selectedBurger+" is added to the cart",
+  showConfirmButton: false,
+  timer: 1500
+});
+
 
   openCart();
+
   dialog.close();
 }
 
